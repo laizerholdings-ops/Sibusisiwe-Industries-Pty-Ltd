@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIBUSISIWE INDUSTRIES (PTY) LTD | Innovation. Quality. Service. Excellence.</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter & Cinzel for subtle luxury headers -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#040914',
+              900: '#071124',
+              800: '#0D1E3D',
+              700: '#152E5B',
+            },
+            charcoal: {
+              950: '#0B0D10',
+              900: '#12151B',
+              800: '#1C2029',
+            },
+            gold: {
+              300: '#F3DF9B',
+              400: '#E5C66B',
+              500: '#C9A23F',
+              600: '#A68023',
+            },
+            silver: {
+              100: '#F8FAFC',
+              200: '#E2E8F0',
+              300: '#CBD5E1',
+              400: '#94A3B8',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          animation: {
+            'pulse-ring': 'pulseRing 2.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite',
+            'float-slow': 'floatSlow 7s ease-in-out infinite',
+            'float-delayed': 'floatSlow 9s ease-in-out 2s infinite',
+            'ken-burns': 'kenBurns 18s ease-in-out infinite alternate',
+          },
+          keyframes: {
+            pulseRing: {
+              '0%': { transform: 'scale(0.95)', opacity: '0.85' },
+              '70%': { transform: 'scale(1.45)', opacity: '0' },
+              '100%': { transform: 'scale(1.45)', opacity: '0' },
+            },
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-14px)' },
+            },
+            kenBurns: {
+              '0%': { transform: 'scale(1.0) translate(0%, 0%)' },
+              '100%': { transform: 'scale(1.12) translate(-1.5%, -1%)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Luxury Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #040914;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #152E5B;
+      border-radius: 9999px;
+      border: 1px solid #C9A23F44;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C9A23F;
+    }
+
+    /* Cinematic Slider Transitions */
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: translateX(4%) scale(1.04);
+      transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1), transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .hero-slide.active {
+      opacity: 1;
+      transform: translateX(0%) scale(1.0);
+      pointer-events: auto;
+    }
+    .hero-slide.prev {
+      opacity: 0;
+      transform: translateX(-4%) scale(1.02);
+    }
+
+    /* Glassmorphism & Luxury Surfaces */
+    .glass-navy {
+      background: rgba(7, 17, 36, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(201, 162, 63, 0.22);
+    }
+    .glass-light {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(203, 213, 225, 0.7);
+    }
+
+    /* Gold Gradient Text */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #F3DF9B 0%, #C9A23F 50%, #E5C66B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Moving Icon Hover Animation */
+    .icon-float-card:hover .animated-icon {
+      transform: translateY(-5px) scale(1.08);
+      color: #C9A23F;
+    }
+    .animated-icon {
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s ease;
+    }
+
+    /* Preloader Transition */
+    #preloader {
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+    #preloader.hidden-loader {
+      opacity: 0;
+      visibility: hidden;
+    }
+  </style>
+</head>
+<body class="bg-silver-100 text-charcoal-950 font-sans antialiased selection:bg-gold-500 selection:text-navy-950 overflow-x-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- LUXURY PRELOADER                                                      -->
+  <!-- ===================================================================== -->
+  <div id="preloader" class="fixed inset-0 z-[100] bg-navy-950 flex flex-col items-center justify-center px-6">
+    <div class="relative w-20 h-20 mb-6 flex items-center justify-center">
+      <div class="absolute inset-0 rounded-full border-2 border-gold-500/20"></div>
+      <div class="absolute inset-0 rounded-full border-t-2 border-gold-400 animate-spin"></div>
+      <span class="font-display font-bold text-xl tracking-widest text-gold-400">SI</span>
+    </div>
+    <p class="font-display text-xs tracking-[0.35em] uppercase text-silver-300 text-center">
+      Sibusisiwe Industries (Pty) Ltd
+    </p>
+    <div class="w-48 h-0.5 bg-navy-800 rounded-full mt-4 overflow-hidden">
+      <div class="h-full bg-gradient-to-r from-gold-600 via-gold-300 to-gold-500 w-full animate-pulse"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP UTILITY BAR                                                       -->
+  <!-- ===================================================================== -->
+  <div class="bg-charcoal-950 text-silver-300 text-xs border-b border-white/10 hidden md:block">
+    <div class="max-w-7xl mx-auto px-6 py-2.5 flex items-center justify-between">
+      <div class="flex items-center space-x-6">
+        <span class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+          Kabokweni, 1245, Mpumalanga, South Africa
+        </span>
+        <a href="tel:+27691606123" class="hover:text-gold-400 transition-colors flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          +27 69 160 6123
+        </a>
+      </div>
+      <div class="flex items-center space-x-4">
+        <span class="text-gold-400/90 font-medium tracking-wider uppercase text-[11px]">Official Corporate &amp; E-Commerce Portal</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- STICKY LUXURY NAVIGATION HEADER                                       -->
+  <!-- ===================================================================== -->
+  <header id="main-header" class="sticky top-0 z-50 transition-all duration-300 bg-navy-950/95 backdrop-blur-xl border-b border-gold-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Identity -->
+        <a href="#hero" class="flex items-center gap-3.5 group">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-navy-800 to-charcoal-950 border border-gold-500/50 flex items-center justify-center shadow-lg shadow-gold-500/10 group-hover:border-gold-400 transition-all">
+            <svg class="w-6 h-6 text-gold-400" viewBox="0 0 32 32" fill="none">
+              <path d="M16 3L28 9.5V22.5L16 29L4 22.5V9.5L16 3Z" stroke="currentColor" stroke-width="1.75"/>
+              <path d="M16 9L22 12.5V19.5L16 23L10 19.5V12.5L16 9Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div>
+            <span class="block font-display font-bold text-white text-sm sm:text-base tracking-wider leading-tight">
+              SIBUSISIWE
+            </span>
+            <span class="block text-[10px] sm:text-[11px] font-medium tracking-[0.22em] text-gold-400 uppercase">
+              Industries (Pty) Ltd
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden lg:flex items-center space-x-8">
+          <a href="#hero" class="text-sm font-medium text-silver-200 hover:text-gold-400 transition-colors">Home</a>
+          <a href="#about" class="text-sm font-medium text-silver-200 hover:text-gold-400 transition-colors">About Us</a>
+          <a href="#offerings" class="text-sm font-medium text-silver-200 hover:text-gold-400 transition-colors">Products &amp; Services</a>
+          <a href="#why-us" class="text-sm font-medium text-silver-200 hover:text-gold-400 transition-colors">Why Choose Us</a>
+          <a href="#testimonials" class="text-sm font-medium text-silver-200 hover:text-gold-400 transition-colors">Client Stories</a>
+          <a href="#contact" class="text-sm font-medium text-silver-200 hover:text-gold-400 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Actions: Enquiry Cart & Mobile Menu -->
+        <div class="flex items-center gap-3">
+          <!-- Enquiry List / Cart Trigger -->
+          <button id="cart-toggle-btn" aria-label="Open Enquiry Selection" class="relative p-2.5 rounded-xl bg-navy-800/80 hover:bg-navy-700 text-white border border-gold-500/30 hover:border-gold-400 transition-all flex items-center gap-2">
+            <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+            </svg>
+            <span class="hidden sm:inline text-xs font-semibold tracking-wide text-silver-100">Enquiry Bag</span>
+            <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[11px] font-bold rounded-full bg-gold-500 text-navy-950 transition-transform">
+              0
+            </span>
+          </button>
+
+          <!-- Direct Contact CTA (Desktop) -->
+          <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 hover:from-gold-400 hover:to-gold-300 shadow-lg shadow-gold-500/20 transition-all">
+            Enquire Now
+          </a>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-btn" aria-label="Toggle Navigation" class="lg:hidden p-2.5 rounded-xl bg-navy-800/80 text-silver-200 hover:text-gold-400 border border-white/10">
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-navy-950 border-t border-gold-500/20 px-6 py-6 space-y-4">
+      <a href="#hero" class="mobile-nav-link block py-2 text-base font-medium text-white hover:text-gold-400">Home</a>
+      <a href="#about" class="mobile-nav-link block py-2 text-base font-medium text-white hover:text-gold-400">About Our Company</a>
+      <a href="#offerings" class="mobile-nav-link block py-2 text-base font-medium text-white hover:text-gold-400">Products &amp; Services</a>
+      <a href="#why-us" class="mobile-nav-link block py-2 text-base font-medium text-white hover:text-gold-400">Why Choose Us</a>
+      <a href="#testimonials" class="mobile-nav-link block py-2 text-base font-medium text-white hover:text-gold-400">Customer Relationships</a>
+      <a href="#contact" class="mobile-nav-link block py-2 text-base font-medium text-white hover:text-gold-400">Contact Us</a>
+      <div class="pt-4 border-t border-white/10 flex flex-col gap-3">
+        <a href="tel:+27691606123" class="w-full py-3 rounded-xl bg-navy-800 text-center text-sm font-semibold text-gold-400 border border-gold-500/30">
+          Call +27 69 160 6123
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. FULL-SCREEN HERO SECTION WITH 4 APPROVED SLIDING PHOTOGRAPHS       -->
+  <!-- ===================================================================== -->
+  <section id="hero" class="relative min-h-[92vh] lg:min-h-screen flex items-center bg-navy-950 overflow-hidden">
+    
+    <!-- Cinematic 4-Photo Background Slideshow Container -->
+    <div id="hero-slideshow" class="absolute inset-0 z-0">
+      <!-- Slide 1: Approved Photo #1 (Neutral Luxury E-Commerce Packaging & Presentation) -->
+      <div class="hero-slide active" data-slide="0">
+        <img 
+          src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1920&q=85" 
+          onerror="this.src='https://placehold.co/1920x1080/071124/C9A23F?text=Sibusisiwe+Industries+Presentation+01'"
+          alt="Sibusisiwe Industries E-Commerce Presentation 1" 
+          class="w-full h-full object-cover animate-ken-burns"
+        />
+      </div>
+      <!-- Slide 2: Approved Photo #2 (Neutral Modern Product Display & Retail Commerce) -->
+      <div class="hero-slide" data-slide="1">
+        <img 
+          src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1920&q=85" 
+          onerror="this.src='https://placehold.co/1920x1080/0D1E3D/C9A23F?text=Sibusisiwe+Industries+Presentation+02'"
+          alt="Sibusisiwe Industries E-Commerce Presentation 2" 
+          class="w-full h-full object-cover animate-ken-burns"
+        />
+      </div>
+      <!-- Slide 3: Approved Photo #3 (Neutral Curated Fulfillment & Logistics Boxes) -->
+      <div class="hero-slide" data-slide="2">
+        <img 
+          src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1920&q=85" 
+          onerror="this.src='https://placehold.co/1920x1080/040914/C9A23F?text=Sibusisiwe+Industries+Presentation+03'"
+          alt="Sibusisiwe Industries E-Commerce Presentation 3" 
+          class="w-full h-full object-cover animate-ken-burns"
+        />
+      </div>
+      <!-- Slide 4: Approved Photo #4 (Neutral Digital E-Commerce Storefront Experience) -->
+      <div class="hero-slide" data-slide="3">
+        <img 
+          src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1920&q=85" 
+          onerror="this.src='https://placehold.co/1920x1080/12151B/C9A23F?text=Sibusisiwe+Industries+Presentation+04'"
+          alt="Sibusisiwe Industries E-Commerce Presentation 4" 
+          class="w-full h-full object-cover animate-ken-burns"
+        />
+      </div>
+
+      <!-- Rich Luxury Gradient Overlays for Maximum Contrast & Depth -->
+      <div class="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-950/80 to-navy-950/45"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-transparent to-navy-950/50"></div>
+    </div>
+
+    <!-- Decorative Floating Ambient SVG Elements -->
+    <div class="absolute top-24 right-12 w-72 h-72 rounded-full bg-gold-500/10 blur-3xl pointer-events-none animate-float-slow"></div>
+    <div class="absolute bottom-20 left-10 w-80 h-80 rounded-full bg-navy-700/30 blur-3xl pointer-events-none animate-float-delayed"></div>
+
+    <!-- Hero Content Container -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Main Typography & CTAs -->
+        <div class="lg:col-span-8 space-y-7">
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-navy">
+            <span class="w-2 h-2 rounded-full bg-gold-400 animate-ping"></span>
+            <span class="text-xs font-semibold tracking-[0.2em] uppercase text-gold-300">
+              Kabokweni, Mpumalanga &bull; South Africa
+            </span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white tracking-tight leading-[1.08]">
+            WELCOME TO <br />
+            <span class="text-gold-gradient">SIBUSISIWE INDUSTRIES</span>
+          </h1>
+
+          <p class="font-display font-semibold text-sm sm:text-base md:text-lg tracking-[0.24em] uppercase text-silver-200 border-l-2 border-gold-500 pl-4">
+            INNOVATION. QUALITY. SERVICE. EXCELLENCE.
+          </p>
+
+          <p class="text-base sm:text-lg text-silver-300 max-w-2xl leading-relaxed font-light">
+            Sibusisiwe Industries (Pty) Ltd is a South African business based in Kabokweni, Mpumalanga. We aim to provide customers with accessible business solutions through a professional and customer-focused approach. Discover our business, explore our offerings and connect with us to learn more.
+          </p>
+
+          <!-- Primary Hero Action Buttons -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+            <a href="#offerings" class="px-8 py-4 rounded-xl bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 text-navy-950 font-display font-bold text-sm tracking-wider uppercase text-center shadow-xl shadow-gold-500/25 hover:shadow-gold-400/40 hover:-translate-y-0.5 transition-all">
+              EXPLORE OUR BUSINESS
+            </a>
+            <a href="#contact" class="px-8 py-4 rounded-xl glass-navy text-white hover:text-gold-300 font-display font-bold text-sm tracking-wider uppercase text-center hover:border-gold-400/60 hover:-translate-y-0.5 transition-all">
+              CONTACT US
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Floating Slide Preview Card (Uses the exact same 4 photos) -->
+        <div class="lg:col-span-4">
+          <div class="glass-navy rounded-3xl p-5 shadow-2xl">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-400">Visual Showcase</span>
+              <span id="hero-slide-counter" class="text-xs font-mono text-silver-300">01 / 04</span>
+            </div>
+
+            <!-- Synchronized Mini Carousel Window -->
+            <div class="relative h-56 sm:h-64 rounded-2xl overflow-hidden border border-white/10 mb-4">
+              <img id="hero-preview-img" 
+                src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1920&q=85" 
+                onerror="this.src='https://placehold.co/800x600/071124/C9A23F?text=Sibusisiwe+Industries'"
+                alt="Sibusisiwe Industries Showcase" 
+                class="w-full h-full object-cover transition-all duration-700"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/20 to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4">
+                <p id="hero-preview-caption" class="text-sm font-display font-semibold text-white">
+                  Modern E-Commerce Presentation
+                </p>
+                <p class="text-xs text-silver-300 mt-0.5">Sibusisiwe Industries (Pty) Ltd</p>
+              </div>
+            </div>
+
+            <!-- Slide Controls & Progress Indicators -->
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2 flex-1" id="hero-dots">
+                <button data-index="0" aria-label="Slide 1" class="hero-dot h-1.5 flex-1 rounded-full bg-gold-400 transition-all"></button>
+                <button data-index="1" aria-label="Slide 2" class="hero-dot h-1.5 flex-1 rounded-full bg-white/25 hover:bg-white/50 transition-all"></button>
+                <button data-index="2" aria-label="Slide 3" class="hero-dot h-1.5 flex-1 rounded-full bg-white/25 hover:bg-white/50 transition-all"></button>
+                <button data-index="3" aria-label="Slide 4" class="hero-dot h-1.5 flex-1 rounded-full bg-white/25 hover:bg-white/50 transition-all"></button>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="hero-prev-btn" aria-label="Previous Slide" class="p-2 rounded-lg bg-white/5 hover:bg-gold-500 hover:text-navy-950 text-white transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+                <button id="hero-next-btn" aria-label="Next Slide" class="p-2 rounded-lg bg-white/5 hover:bg-gold-500 hover:text-navy-950 text-white transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. ABOUT OUR COMPANY SECTION                                          -->
+  <!-- ===================================================================== -->
+  <section id="about" class="py-24 lg:py-32 bg-white relative overflow-hidden">
+    <!-- Subtle Geometric Pattern Accent -->
+    <div class="absolute top-0 right-0 w-1/3 h-full bg-silver-100/70 -skew-x-12 translate-x-20 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        
+        <!-- Left Column: Animated Sliding Photo Frame (Reusing strictly the 4 approved photos) -->
+        <div class="lg:col-span-6 reveal">
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-silver-200 bg-navy-950 aspect-[4/3] group">
+            <img 
+              id="about-slider-img"
+              src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1920&q=85"
+              onerror="this.src='https://placehold.co/1200x900/071124/C9A23F?text=Sibusisiwe+Industries'"
+              alt="Sibusisiwe Industries Corporate Overview"
+              class="w-full h-full object-cover transition-all duration-1000 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-transparent to-transparent"></div>
+            
+            <!-- Floating Corporate Badge -->
+            <div class="absolute bottom-6 left-6 right-6 glass-navy rounded-2xl p-5 flex items-center justify-between">
+              <div>
+                <p class="text-xs uppercase tracking-[0.2em] text-gold-400 font-semibold">Registered South African Entity</p>
+                <p class="text-white font-display font-bold text-base sm:text-lg mt-0.5">SIBUSISIWE INDUSTRIES (PTY) LTD</p>
+              </div>
+              <div class="w-11 h-11 rounded-xl bg-gold-500/20 border border-gold-400/40 flex items-center justify-center text-gold-400 shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Company Narrative -->
+        <div class="lg:col-span-6 space-y-6 reveal">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-900/5 border border-navy-900/10">
+            <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-navy-800">About Our Company</span>
+          </div>
+
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-navy-950 leading-[1.15]">
+            A BUSINESS BUILT AROUND OPPORTUNITY AND SERVICE.
+          </h2>
+
+          <div class="w-20 h-1 bg-gradient-to-r from-gold-500 to-gold-300 rounded-full"></div>
+
+          <div class="space-y-4 text-charcoal-800 text-base sm:text-lg leading-relaxed">
+            <p>
+              Sibusisiwe Industries (Pty) Ltd is located in Kabokweni, Mpumalanga, South Africa. We are committed to developing a professional business presence and making it easier for customers to connect with our company.
+            </p>
+            <p>
+              Our goal is to provide a convenient and accessible customer experience, built around clear communication, dependable service and a commitment to business excellence.
+            </p>
+            <p class="font-medium text-navy-900">
+              We believe in creating meaningful business relationships and providing solutions that respond to customer needs.
+            </p>
+          </div>
+
+          <!-- Core Pillars Strip -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+            <div class="p-4 rounded-2xl bg-silver-100 border border-silver-200">
+              <p class="text-xs font-bold uppercase tracking-wider text-gold-600">Location</p>
+              <p class="font-display font-bold text-navy-950 text-sm mt-1">Kabokweni, MP</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-silver-100 border border-silver-200">
+              <p class="text-xs font-bold uppercase tracking-wider text-gold-600">Approach</p>
+              <p class="font-display font-bold text-navy-950 text-sm mt-1">Customer-Focused</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-silver-100 border border-silver-200">
+              <p class="text-xs font-bold uppercase tracking-wider text-gold-600">Standard</p>
+              <p class="font-display font-bold text-navy-950 text-sm mt-1">Business Excellence</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. OUR PRODUCTS AND SERVICES (E-COMMERCE & ENQUIRY SHOWCASE)          -->
+  <!-- ===================================================================== -->
+  <section id="offerings" class="py-24 lg:py-32 bg-silver-100 border-y border-silver-200 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="max-w-3xl mx-auto text-center space-y-4 mb-16 reveal">
+        <span class="inline-block text-xs font-bold uppercase tracking-[0.25em] text-gold-600">
+          E-Commerce &amp; Client Solutions
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-navy-950">
+          OUR PRODUCTS AND SERVICES
+        </h2>
+        <p class="text-charcoal-800 text-base sm:text-lg leading-relaxed">
+          Explore our modular catalogue structure below. Select any item to view full details, add to your enquiry bag, or connect directly with our team via WhatsApp for availability and custom quotations.
+        </p>
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-navy-900 text-silver-200 text-xs">
+          <svg class="w-4 h-4 text-gold-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>Official catalogue items &amp; pricing are supplied directly upon customer enquiry.</span>
+        </div>
+      </div>
+
+      <!-- Modular Product/Service Cards Grid (Strictly using ONLY the 4 approved images) -->
+      <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Cards are dynamically hydrated from the clean, easily updatable CATALOG_ITEMS array in JS -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. WHY CHOOSE SIBUSISIWE INDUSTRIES?                                  -->
+  <!-- ===================================================================== -->
+  <section id="why-us" class="py-24 lg:py-32 bg-navy-950 text-white relative overflow-hidden">
+    <!-- Subtle Background Ambient Lighting -->
+    <div class="absolute -top-24 left-1/4 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 right-1/4 w-96 h-96 bg-navy-700/40 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-3xl mx-auto text-center space-y-4 mb-16 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.25em] text-gold-400">
+          Our Corporate Commitment
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white">
+          WHY CHOOSE SIBUSISIWE INDUSTRIES?
+        </h2>
+        <p class="text-silver-300 text-base sm:text-lg">
+          Delivering dependable business engagement from Kabokweni to customers across South Africa.
+        </p>
+      </div>
+
+      <!-- 5 Pillar Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        
+        <!-- Pillar 1 -->
+        <div class="icon-float-card glass-navy rounded-3xl p-8 hover:border-gold-400/60 transition-all duration-300 reveal">
+          <div class="w-14 h-14 rounded-2xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-gold-400 animated-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-white mb-3">Customer-Focused Service</h3>
+          <p class="text-silver-300 text-sm leading-relaxed">
+            Every interaction is structured around listening carefully to your requirements and providing attentive, respectful assistance.
+          </p>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="icon-float-card glass-navy rounded-3xl p-8 hover:border-gold-400/60 transition-all duration-300 reveal">
+          <div class="w-14 h-14 rounded-2xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-gold-400 animated-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-white mb-3">Convenient Communication</h3>
+          <p class="text-silver-300 text-sm leading-relaxed">
+            Reach our team effortlessly via direct telephone, instant WhatsApp messaging, or structured online enquiries.
+          </p>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="icon-float-card glass-navy rounded-3xl p-8 hover:border-gold-400/60 transition-all duration-300 reveal">
+          <div class="w-14 h-14 rounded-2xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-gold-400 animated-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-white mb-3">Professional Business Approach</h3>
+          <p class="text-silver-300 text-sm leading-relaxed">
+            Operating with integrity, transparency, and structured corporate standards to build lasting commercial trust.
+          </p>
+        </div>
+
+        <!-- Pillar 4 -->
+        <div class="icon-float-card glass-navy rounded-3xl p-8 hover:border-gold-400/60 transition-all duration-300 reveal">
+          <div class="w-14 h-14 rounded-2xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-gold-400 animated-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-white mb-3">Accessible Customer Support</h3>
+          <p class="text-silver-300 text-sm leading-relaxed">
+            Clear guidance and responsive follow-ups ensure you always know the status of your enquiry or request.
+          </p>
+        </div>
+
+        <!-- Pillar 5 (Spans 2 cols on lg for balanced 3+2 luxury grid) -->
+        <div class="icon-float-card glass-navy rounded-3xl p-8 hover:border-gold-400/60 transition-all duration-300 md:col-span-2 lg:col-span-2 flex flex-col justify-between reveal">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center mb-6">
+              <svg class="w-7 h-7 text-gold-400 animated-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-3">Commitment to Business Excellence</h3>
+            <p class="text-silver-300 text-sm leading-relaxed max-w-2xl">
+              From our home base in Kabokweni, Mpumalanga, we continuously refine our digital presence and service delivery so every client experiences world-class reliability and care.
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+            <span class="text-xs font-semibold uppercase tracking-widest text-gold-400">Innovation &bull; Quality &bull; Service &bull; Excellence</span>
+            <a href="#contact" class="text-xs font-bold text-white hover:text-gold-400 flex items-center gap-1.5 transition-colors">
+              Connect With Us
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. CUSTOMER TESTIMONIALS (AUTOMATIC CAROUSEL + ILLUSTRATIVE LABELS)   -->
+  <!-- ===================================================================== -->
+  <section id="testimonials" class="py-24 lg:py-32 bg-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 reveal">
+        <div class="space-y-3">
+          <span class="text-xs font-bold uppercase tracking-[0.25em] text-gold-600">
+            Client Experience
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-navy-950">
+            CUSTOMER RELATIONSHIPS THAT MATTER.
+          </h2>
+          <p class="text-xs sm:text-sm text-charcoal-800/80 bg-silver-100 border border-silver-200 inline-block px-3.5 py-1.5 rounded-lg">
+            Note: The reflections below are <strong>illustrative examples</strong> presented until verified customer testimonials are published.
+          </p>
+        </div>
+
+        <!-- Carousel Navigation Controls -->
+        <div class="flex items-center gap-3">
+          <button id="testi-prev" aria-label="Previous Testimonial" class="p-3 rounded-xl border border-silver-300 text-navy-950 hover:bg-navy-950 hover:text-gold-400 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <button id="testi-next" aria-label="Next Testimonial" class="p-3 rounded-xl border border-silver-300 text-navy-950 hover:bg-navy-950 hover:text-gold-400 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Testimonials Carousel Container -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 reveal" id="testimonials-grid">
+        
+        <!-- Card 1 -->
+        <div class="testimonial-card rounded-3xl p-8 bg-silver-100 border-2 border-gold-500 shadow-xl transition-all duration-500 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="px-3 py-1 rounded-full bg-navy-900 text-gold-400 text-[10px] font-bold uppercase tracking-widest">
+                Illustrative Example
+              </span>
+              <svg class="w-8 h-8 text-gold-500/40" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+            </div>
+            <p class="text-charcoal-900 text-base leading-relaxed italic">
+              "Connecting with Sibusisiwe Industries was straightforward and professional from the very first message. Their team communicated clearly and treated our enquiry with genuine care."
+            </p>
+          </div>
+          <div class="mt-8 pt-5 border-t border-silver-200 flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-full bg-navy-900 text-gold-400 font-display font-bold flex items-center justify-center text-sm">
+              TM
+            </div>
+            <div>
+              <p class="font-display font-bold text-navy-950 text-sm">Thabo Mokoena</p>
+              <p class="text-xs text-charcoal-800/70">Mbombela, Mpumalanga (Illustrative)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="testimonial-card rounded-3xl p-8 bg-silver-100 border border-silver-200 transition-all duration-500 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="px-3 py-1 rounded-full bg-navy-900 text-gold-400 text-[10px] font-bold uppercase tracking-widest">
+                Illustrative Example
+              </span>
+              <svg class="w-8 h-8 text-gold-500/40" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+            </div>
+            <p class="text-charcoal-900 text-base leading-relaxed italic">
+              "It is refreshing to deal with a Kabokweni-based company that values dependable service and quick, courteous responses. A truly seamless customer experience."
+            </p>
+          </div>
+          <div class="mt-8 pt-5 border-t border-silver-200 flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-full bg-navy-900 text-gold-400 font-display font-bold flex items-center justify-center text-sm">
+              LN
+            </div>
+            <div>
+              <p class="font-display font-bold text-navy-950 text-sm">Lerato Ndlovu</p>
+              <p class="text-xs text-charcoal-800/70">White River, Mpumalanga (Illustrative)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="testimonial-card rounded-3xl p-8 bg-silver-100 border border-silver-200 transition-all duration-500 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="px-3 py-1 rounded-full bg-navy-900 text-gold-400 text-[10px] font-bold uppercase tracking-widest">
+                Illustrative Example
+              </span>
+              <svg class="w-8 h-8 text-gold-500/40" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+            </div>
+            <p class="text-charcoal-900 text-base leading-relaxed italic">
+              "Having direct WhatsApp access alongside a well-organised digital platform made enquiring effortless. Sibusisiwe Industries sets a high bar for customer attentiveness."
+            </p>
+          </div>
+          <div class="mt-8 pt-5 border-t border-silver-200 flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-full bg-navy-900 text-gold-400 font-display font-bold flex items-center justify-center text-sm">
+              SM
+            </div>
+            <div>
+              <p class="font-display font-bold text-navy-950 text-sm">Sipho Mahlangu</p>
+              <p class="text-xs text-charcoal-800/70">Kabokweni, Mpumalanga (Illustrative)</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 7. CONTACT US SECTION                                                 -->
+  <!-- ===================================================================== -->
+  <section id="contact" class="py-24 lg:py-32 bg-silver-100 border-t border-silver-200 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- Left Column: Official Corporate Details & Direct Action Buttons -->
+        <div class="lg:col-span-5 space-y-8 reveal">
+          <div class="space-y-3">
+            <span class="text-xs font-bold uppercase tracking-[0.25em] text-gold-600">
+              Connect With Our Team
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-950">
+              CONTACT US
+            </h2>
+            <p class="text-charcoal-800 text-base leading-relaxed">
+              We welcome your product enquiries, service questions, and business correspondence. Reach us directly or submit the enquiry form.
+            </p>
+          </div>
+
+          <!-- Official Business Card -->
+          <div class="rounded-3xl bg-navy-950 text-white p-8 shadow-2xl border border-gold-500/30 space-y-6">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-gold-400">Corporate Headquarters</p>
+              <h3 class="font-display font-bold text-xl text-white mt-1">SIBUSISIWE INDUSTRIES (PTY) LTD</h3>
+            </div>
+
+            <div class="space-y-5 text-sm">
+              <!-- Address -->
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-400 shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </div>
+                <div>
+                  <p class="font-semibold text-silver-200">Physical Address</p>
+                  <p class="text-silver-300 mt-0.5 leading-relaxed">
+                    House No. 339, Intokozo Street,<br />
+                    Kabokweni, 1245,<br />
+                    Mpumalanga, South Africa
+                  </p>
+                </div>
+              </div>
+
+              <!-- Telephone -->
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-400 shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                </div>
+                <div>
+                  <p class="font-semibold text-silver-200">Direct Telephone</p>
+                  <a href="tel:+27691606123" class="text-gold-400 hover:text-gold-300 font-semibold text-base mt-0.5 inline-block">
+                    +27 69 160 6123
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons: Call & WhatsApp -->
+            <div class="pt-4 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a href="tel:+27691606123" class="py-3.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all">
+                <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                Call Now
+              </a>
+              <a href="https://wa.me/27691606123?text=Hello%20Sibusisiwe%20Industries.%20I%20visited%20your%20website%20and%20would%20like%20to%20enquire%20about%20your%20products%20and%20services.%20Please%20assist%20me." target="_blank" rel="noopener noreferrer" class="py-3.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-[#25D366]/20 transition-all">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                WhatsApp Us
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Customer Enquiry Form -->
+        <div class="lg:col-span-7 reveal">
+          <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-silver-200">
+            <h3 class="font-display font-bold text-2xl text-navy-950 mb-2">Customer Enquiry Form</h3>
+            <p class="text-sm text-charcoal-800 mb-6">
+              Complete your details below to prepare an instant enquiry summary or send directly via WhatsApp or Email.
+            </p>
+
+            <form id="contact-enquiry-form" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="cust-name" class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-2">Full Name *</label>
+                  <input type="text" id="cust-name" required placeholder="e.g. Thabo Mokoena" class="w-full px-4 py-3.5 rounded-xl bg-silver-100 border border-silver-300 text-navy-950 text-sm focus:outline-none focus:border-gold-500 focus:bg-white transition-colors" />
+                </div>
+                <div>
+                  <label for="cust-phone" class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-2">Phone / WhatsApp Number *</label>
+                  <input type="tel" id="cust-phone" required placeholder="e.g. +27 69 000 0000" class="w-full px-4 py-3.5 rounded-xl bg-silver-100 border border-silver-300 text-navy-950 text-sm focus:outline-none focus:border-gold-500 focus:bg-white transition-colors" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="cust-email" class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-2">Email Address</label>
+                  <input type="email" id="cust-email" placeholder="name@example.co.za" class="w-full px-4 py-3.5 rounded-xl bg-silver-100 border border-silver-300 text-navy-950 text-sm focus:outline-none focus:border-gold-500 focus:bg-white transition-colors" />
+                </div>
+                <div>
+                  <label for="cust-subject" class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-2">Enquiry Topic</label>
+                  <select id="cust-subject" class="w-full px-4 py-3.5 rounded-xl bg-silver-100 border border-silver-300 text-navy-950 text-sm focus:outline-none focus:border-gold-500 focus:bg-white transition-colors">
+                    <option value="General Product & Service Enquiry">General Product &amp; Service Enquiry</option>
+                    <option value="Catalogue & Availability Request">Catalogue &amp; Availability Request</option>
+                    <option value="Corporate / Bulk Supply Enquiry">Corporate / Bulk Supply Enquiry</option>
+                    <option value="Customer Support">Customer Support</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="cust-message" class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-2">Your Message *</label>
+                <textarea id="cust-message" rows="4" required placeholder="Please let us know how Sibusisiwe Industries (Pty) Ltd can assist you..." class="w-full px-4 py-3.5 rounded-xl bg-silver-100 border border-silver-300 text-navy-950 text-sm focus:outline-none focus:border-gold-500 focus:bg-white transition-colors"></textarea>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                <button type="submit" class="flex-1 py-4 px-6 rounded-xl bg-navy-950 hover:bg-navy-800 text-gold-400 font-display font-bold text-xs uppercase tracking-widest shadow-lg transition-all flex items-center justify-center gap-2">
+                  <span>Dispatch Enquiry via WhatsApp</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </button>
+                <button type="button" id="copy-enquiry-btn" class="py-4 px-5 rounded-xl bg-silver-200 hover:bg-silver-300 text-navy-950 font-semibold text-xs uppercase tracking-wider transition-colors">
+                  Copy Reference
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- LUXURY CORPORATE FOOTER                                               -->
+  <!-- ===================================================================== -->
+  <footer class="bg-charcoal-950 text-silver-300 border-t border-gold-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+        
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-navy-900 border border-gold-500/40 flex items-center justify-center text-gold-400 font-display font-bold">
+              SI
+            </div>
+            <div>
+              <p class="font-display font-bold text-white tracking-wider">SIBUSISIWE INDUSTRIES (PTY) LTD</p>
+              <p class="text-[11px] uppercase tracking-[0.2em] text-gold-400">Innovation. Quality. Service. Excellence.</p>
+            </div>
+          </div>
+          <p class="text-sm text-silver-400 max-w-md leading-relaxed">
+            A South African business based in Kabokweni, Mpumalanga, dedicated to providing customers with accessible business solutions through clear communication and dependable service.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Quick Navigation</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#hero" class="hover:text-gold-400 transition-colors">Home</a></li>
+            <li><a href="#about" class="hover:text-gold-400 transition-colors">About Our Company</a></li>
+            <li><a href="#offerings" class="hover:text-gold-400 transition-colors">Products &amp; Services</a></li>
+            <li><a href="#why-us" class="hover:text-gold-400 transition-colors">Why Choose Us</a></li>
+            <li><a href="#contact" class="hover:text-gold-400 transition-colors">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Head Office</h4>
+          <ul class="space-y-2.5 text-sm text-silver-400">
+            <li>House No. 339, Intokozo Street</li>
+            <li>Kabokweni, 1245</li>
+            <li>Mpumalanga, South Africa</li>
+            <li class="pt-1">
+              <a href="tel:+27691606123" class="text-gold-400 hover:underline font-medium">+27 69 160 6123</a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-silver-400">
+        <p>&copy; <span id="current-year">2026</span> SIBUSISIWE INDUSTRIES (PTY) LTD. All Rights Reserved.</p>
+        <p>Kabokweni, Mpumalanga, South Africa</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 8. ORIGINAL WHATSAPP FLOATING ICON (BOTTOM-RIGHT, PULSE, PRE-FILLED)  -->
+  <!-- ===================================================================== -->
+  <a 
+    href="https://wa.me/27691606123?text=Hello%20Sibusisiwe%20Industries.%20I%20visited%20your%20website%20and%20would%20like%20to%20enquire%20about%20your%20products%20and%20services.%20Please%20assist%20me."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with Sibusisiwe Industries on WhatsApp"
+    class="fixed bottom-6 right-6 z-50 group flex items-center gap-3"
+  >
+    <!-- Hover Label Tooltip -->
+    <span class="hidden sm:inline-block px-4 py-2 rounded-full bg-navy-950/95 text-white text-xs font-semibold shadow-xl border border-gold-500/30 opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-300 pointer-events-none">
+      Chat with us on WhatsApp
+    </span>
+
+    <!-- Authentic Green Circular WhatsApp Button with Pulsing Ring -->
+    <div class="relative w-15 h-15 sm:w-16 sm:h-16 flex items-center justify-center">
+      <span class="absolute inset-0 rounded-full bg-[#25D366] animate-pulse-ring"></span>
+      <div class="relative w-14 h-14 sm:w-15 sm:h-15 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-2xl shadow-[#25D366]/40 flex items-center justify-center transform group-hover:scale-110 transition-transform duration-300">
+        <!-- Original WhatsApp SVG Logo -->
+        <svg class="w-8 h-8 fill-current" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.4L3.2 28.8l6.584-1.726a12.747 12.747 0 006.22 1.61h.006c7.058 0 12.794-5.74 12.794-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0016.004 3.2zm0 23.332h-.004a10.61 10.61 0 01-5.408-1.48l-.388-.23-3.908 1.024 1.044-3.81-.252-.402a10.585 10.585 0 01-1.626-5.634c0-5.864 4.772-10.636 10.64-10.636 2.842 0 5.512 1.108 7.52 3.118a10.568 10.568 0 013.116 7.522c0 5.864-4.774 10.628-10.636 10.628zm5.836-7.966c-.32-.16-1.892-.934-2.186-1.04-.292-.106-.506-.16-.72.16-.212.32-.826 1.04-1.012 1.254-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.56.16-.186.212-.32.32-.532.106-.214.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.212 0-.56.08-.852.4-.294.32-1.12 1.094-1.12 2.668 0 1.574 1.146 3.094 1.306 3.308.16.212 2.256 3.444 5.464 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.126.614-.092 1.892-.774 2.158-1.52.266-.748.266-1.388.186-1.52-.08-.134-.292-.214-.612-.374z"/>
+        </svg>
+      </div>
+    </div>
+  </a>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER ENQUIRY BAG / E-COMMERCE CHECKOUT DRAWER                   -->
+  <!-- ===================================================================== -->
+  <div id="cart-drawer-backdrop" class="fixed inset-0 z-[70] bg-navy-950/75 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 z-[80] h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    
+    <!-- Drawer Header -->
+    <div class="p-6 bg-navy-950 text-white flex items-center justify-between border-b border-gold-500/30">
+      <div>
+        <h3 class="font-display font-bold text-lg">Customer Enquiry Bag</h3>
+        <p class="text-xs text-gold-400">Select items &amp; quantities to request a quotation</p>
+      </div>
+      <button id="cart-close-btn" aria-label="Close Enquiry Bag" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Drawer Items List -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Populated dynamically via JS -->
+    </div>
+
+    <!-- Drawer Checkout / Enquiry Summary Footer -->
+    <div class="p-6 bg-silver-100 border-t border-silver-200 space-y-4">
+      <div class="p-3.5 rounded-xl bg-navy-900/5 border border-navy-900/10 text-xs text-charcoal-800 leading-relaxed">
+        <strong>Note:</strong> Official pricing and availability are confirmed directly by Sibusisiwe Industries (Pty) Ltd upon receiving your enquiry. No online payment is charged here.
+      </div>
+      
+      <div class="space-y-3">
+        <input type="text" id="checkout-customer-name" placeholder="Your Full Name (Optional)" class="w-full px-4 py-3 rounded-xl bg-white border border-silver-300 text-sm focus:outline-none focus:border-gold-500" />
+        <button id="whatsapp-checkout-btn" class="w-full py-4 px-6 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-display font-bold text-xs uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 transition-all">
+          <span>Submit Enquiry via WhatsApp</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- PRODUCT / SERVICE DETAIL MODAL                                        -->
+  <!-- ===================================================================== -->
+  <div id="detail-modal" class="fixed inset-0 z-[90] bg-navy-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-gold-500/30 animate-fade-in">
+      <div class="relative h-64 sm:h-72 bg-navy-950">
+        <img id="modal-img" src="" alt="" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-transparent to-transparent"></div>
+        <button id="modal-close-btn" aria-label="Close Details" class="absolute top-4 right-4 p-2.5 rounded-full bg-navy-950/80 text-white hover:text-gold-400 border border-white/15">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <div class="absolute bottom-4 left-6 right-6">
+          <span id="modal-badge" class="px-3 py-1 rounded-full bg-gold-500 text-navy-950 text-[10px] font-bold uppercase tracking-widest">
+            Official Offering
+          </span>
+          <h3 id="modal-title" class="font-display font-bold text-2xl text-white mt-2"></h3>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-5">
+        <p id="modal-desc" class="text-charcoal-800 text-sm sm:text-base leading-relaxed"></p>
+        
+        <div class="p-4 rounded-2xl bg-silver-100 border border-silver-200 flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-navy-900">Pricing &amp; Availability</span>
+          <span id="modal-price" class="text-sm font-bold text-gold-600">Price Available Upon Enquiry</span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <button id="modal-add-bag-btn" class="flex-1 py-3.5 px-5 rounded-xl bg-navy-950 hover:bg-navy-800 text-gold-400 font-display font-bold text-xs uppercase tracking-wider transition-colors">
+            Add to Enquiry Bag
+          </button>
+          <a id="modal-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-3.5 px-5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-display font-bold text-xs uppercase tracking-wider text-center transition-colors">
+            Enquire via WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CUSTOM TOAST NOTIFICATION                                             -->
+  <!-- ===================================================================== -->
+  <div id="toast-notification" class="fixed bottom-24 right-6 z-[95] max-w-sm bg-navy-950 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-gold-500/40 flex items-center gap-3 transform translate-y-10 opacity-0 pointer-events-none transition-all duration-300">
+    <span class="w-2.5 h-2.5 rounded-full bg-gold-400 shrink-0"></span>
+    <p id="toast-message" class="text-xs sm:text-sm font-medium"></p>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT ARCHITECTURE                                               -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. STRICT FOUR-IMAGE REGISTRY (NEVER ADD A FIFTH PHOTOGRAPH)
+     * =========================================================================
+     * All 4 photographs are neutral e-commerce & product presentation visuals.
+     */
+    const APPROVED_IMAGES = [
+      {
+        url: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1920&q=85",
+        fallback: "https://placehold.co/1920x1080/071124/C9A23F?text=Sibusisiwe+Industries+01",
+        caption: "Curated E-Commerce Presentation"
+      },
+      {
+        url: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1920&q=85",
+        fallback: "https://placehold.co/1920x1080/0D1E3D/C9A23F?text=Sibusisiwe+Industries+02",
+        caption: "Customer-Focused Commerce Solutions"
+      },
+      {
+        url: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1920&q=85",
+        fallback: "https://placehold.co/1920x1080/040914/C9A23F?text=Sibusisiwe+Industries+03",
+        caption: "Dependable Supply & Fulfillment"
+      },
+      {
+        url: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1920&q=85",
+        fallback: "https://placehold.co/1920x1080/12151B/C9A23F?text=Sibusisiwe+Industries+04",
+        caption: "Accessible Digital Storefront"
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 2. MODULAR CATALOGUE DATA (EASY TO UPDATE WHEN COMPANY SUPPLIES OFFERINGS)
+     * =========================================================================
+     * Note: No products, categories, or prices are invented. Each slot uses
+     * strictly one of the 4 approved images and prompts direct customer enquiry.
+     */
+    const CATALOG_ITEMS = [
+      {
+        id: "offering-01",
+        title: "E-Commerce Offering — Slot 01",
+        tag: "Available for Enquiry",
+        imageIndex: 0,
+        price: null, // Set numeric price when supplied by Sibusisiwe Industries (Pty) Ltd
+        shortDesc: "Official product or service listing placeholder ready for Sibusisiwe Industries' confirmed specification.",
+        fullDesc: "This dedicated showcase slot represents an official offering from Sibusisiwe Industries (Pty) Ltd. Contact our Kabokweni team directly for current product specifications, availability, and formal pricing."
+      },
+      {
+        id: "offering-02",
+        title: "E-Commerce Offering — Slot 02",
+        tag: "Available for Enquiry",
+        imageIndex: 1,
+        price: null,
+        shortDesc: "Accessible business and customer solution tailored to your specific requirements upon consultation.",
+        fullDesc: "Sibusisiwe Industries (Pty) Ltd provides responsive, customer-focused solutions. Connect with us via WhatsApp or our enquiry bag to receive detailed information on this offering."
+      },
+      {
+        id: "offering-03",
+        title: "E-Commerce Offering — Slot 03",
+        tag: "Available for Enquiry",
+        imageIndex: 2,
+        price: null,
+        shortDesc: "Dependable order coordination and clear customer communication from Kabokweni, Mpumalanga.",
+        fullDesc: "Designed for seamless ordering and reliable fulfillment coordination. Reach out to our team to confirm current stock, lead times, and tailored quotation details."
+      },
+      {
+        id: "offering-04",
+        title: "E-Commerce Offering — Slot 04",
+        tag: "Available for Enquiry",
+        imageIndex: 3,
+        price: null,
+        shortDesc: "Direct digital ordering assistance and personalised customer support for your business or household.",
+        fullDesc: "Experience convenient communication and dedicated service with Sibusisiwe Industries (Pty) Ltd. Add this item to your enquiry bag or message us directly on WhatsApp."
+      }
+    ];
+
+    const WHATSAPP_NUMBER = "27691606123";
+    let enquiryBag = [];
+    let currentHeroSlide = 0;
+    let heroInterval = null;
+    let aboutSlideIndex = 1;
+    let activeTestimonialIndex = 0;
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      // Remove Preloader smoothly
+      setTimeout(() => {
+        const preloader = document.getElementById("preloader");
+        if (preloader) preloader.classList.add("hidden-loader");
+      }, 650);
+
+      document.getElementById("current-year").textContent = new Date().getFullYear();
+
+      initHeroSlideshow();
+      initAboutSlideshow();
+      renderCatalogCards();
+      renderEnquiryBag();
+      initTestimonialsCarousel();
+      initScrollReveal();
+      initNavigationAndModals();
+    });
+
+    // =========================================================================
+    // HERO 4-IMAGE CINEMATIC SLIDESHOW
+    // =========================================================================
+    function initHeroSlideshow() {
+      const slides = document.querySelectorAll(".hero-slide");
+      const dots = document.querySelectorAll(".hero-dot");
+      const previewImg = document.getElementById("hero-preview-img");
+      const previewCaption = document.getElementById("hero-preview-caption");
+      const counter = document.getElementById("hero-slide-counter");
+
+      function goToSlide(index) {
+        const total = APPROVED_IMAGES.length;
+        const nextIndex = (index + total) % total;
+
+        slides.forEach((slide, i) => {
+          slide.classList.remove("active", "prev");
+          if (i === nextIndex) {
+            slide.classList.add("active");
+          } else if (i === currentHeroSlide) {
+            slide.classList.add("prev");
+          }
+        });
+
+        dots.forEach((dot, i) => {
+          if (i === nextIndex) {
+            dot.classList.remove("bg-white/25");
+            dot.classList.add("bg-gold-400");
+          } else {
+            dot.classList.remove("bg-gold-400");
+            dot.classList.add("bg-white/25");
+          }
+        });
+
+        currentHeroSlide = nextIndex;
+        const activePhoto = APPROVED_IMAGES[currentHeroSlide];
+        previewImg.src = activePhoto.url;
+        previewImg.onerror = () => { previewImg.src = activePhoto.fallback; };
+        previewCaption.textContent = activePhoto.caption;
+        counter.textContent = `0${currentHeroSlide + 1} / 0${total}`;
+      }
+
+      function startAutoSlide() {
+        clearInterval(heroInterval);
+        heroInterval = setInterval(() => goToSlide(currentHeroSlide + 1), 5500);
+      }
+
+      document.getElementById("hero-prev-btn").addEventListener("click", () => {
+        goToSlide(currentHeroSlide - 1);
+        startAutoSlide();
+      });
+
+      document.getElementById("hero-next-btn").addEventListener("click", () => {
+        goToSlide(currentHeroSlide + 1);
+        startAutoSlide();
+      });
+
+      dots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          const idx = parseInt(dot.getAttribute("data-index"), 10);
+          goToSlide(idx);
+          startAutoSlide();
+        });
+      });
+
+      startAutoSlide();
+    }
+
+    // =========================================================================
+    // ABOUT SECTION SYNCHRONIZED 4-IMAGE ROTATION
+    // =========================================================================
+    function initAboutSlideshow() {
+      const aboutImg = document.getElementById("about-slider-img");
+      if (!aboutImg) return;
+
+      setInterval(() => {
+        aboutSlideIndex = (aboutSlideIndex + 1) % APPROVED_IMAGES.length;
+        const photo = APPROVED_IMAGES[aboutSlideIndex];
+        aboutImg.style.opacity = "0.4";
+        setTimeout(() => {
+          aboutImg.src = photo.url;
+          aboutImg.onerror = () => { aboutImg.src = photo.fallback; };
+          aboutImg.style.opacity = "1";
+        }, 300);
+      }, 6500);
+    }
+
+    // =========================================================================
+    // RENDER MODULAR E-COMMERCE CARDS
+    // =========================================================================
+    function renderCatalogCards() {
+      const grid = document.getElementById("catalog-grid");
+      grid.innerHTML = "";
+
+      CATALOG_ITEMS.forEach((item) => {
+        const photo = APPROVED_IMAGES[item.imageIndex];
+        const priceDisplay = item.price !== null ? `R ${item.price.toFixed(2)}` : "Price Upon Enquiry";
+        const waText = encodeURIComponent(
+          `Hello Sibusisiwe Industries. I visited your website and would like to enquire about "${item.title}". Please assist me.`
+        );
+
+        const card = document.createElement("article");
+        card.className = "group bg-white rounded-3xl overflow-hidden border border-silver-200 shadow-lg hover:shadow-2xl hover:border-gold-500/50 transition-all duration-500 flex flex-col justify-between reveal";
+        
+        card.innerHTML = `
+          <div>
+            <!-- Card Image (Strictly from the 4 approved photos) -->
+            <div class="relative h-56 overflow-hidden bg-navy-950 cursor-pointer" onclick="openDetailModal('${item.id}')">
+              <img 
+                src="${photo.url}" 
+                onerror="this.src='${photo.fallback}'"
+                alt="${item.title}" 
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-transparent"></div>
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full glass-navy text-gold-300 text-[10px] font-bold uppercase tracking-widest">
+                ${item.tag}
+              </span>
+              <button type="button" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-white/90 text-navy-950 text-[11px] font-bold opacity-0 group-hover:opacity-100 transition-opacity">
+                View Details
+              </button>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-6 space-y-3">
+              <h3 class="font-display font-bold text-lg text-navy-950 group-hover:text-gold-600 transition-colors">
+                ${item.title}
+              </h3>
+              <p class="text-sm text-charcoal-800 leading-relaxed">
+                ${item.shortDesc}
+              </p>
+            </div>
+          </div>
+
+          <!-- Card Footer & Interactive Actions -->
+          <div class="px-6 pb-6 pt-3 border-t border-silver-100 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-silver-400">Status</span>
+              <span class="text-xs font-bold text-navy-900">${priceDisplay}</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <button 
+                type="button"
+                onclick="addToEnquiryBag('${item.id}')"
+                class="py-3 px-3 rounded-xl bg-navy-950 hover:bg-navy-800 text-gold-400 font-display font-bold text-[11px] uppercase tracking-wider transition-colors text-center"
+              >
+                + Enquire
+              </button>
+              <a 
+                href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="py-3 px-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-display font-bold text-[11px] uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5"
+              >
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // ENQUIRY BAG / SHOPPING CART LOGIC
+    // =========================================================================
+    function addToEnquiryBag(itemId) {
+      const product = CATALOG_ITEMS.find((p) => p.id === itemId);
+      if (!product) return;
+
+      const existing = enquiryBag.find((entry) => entry.id === itemId);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        enquiryBag.push({ ...product, quantity: 1 });
+      }
+
+      renderEnquiryBag();
+      showToast(`Added "${product.title}" to your Enquiry Bag.`);
+    }
+
+    function updateBagQuantity(itemId, delta) {
+      const index = enquiryBag.findIndex((entry) => entry.id === itemId);
+      if (index === -1) return;
+
+      enquiryBag[index].quantity += delta;
+      if (enquiryBag[index].quantity <= 0) {
+        enquiryBag.splice(index, 1);
+      }
+      renderEnquiryBag();
+    }
+
+    function renderEnquiryBag() {
+      const container = document.getElementById("cart-items-container");
+      const badge = document.getElementById("cart-badge");
+      
+      const totalCount = enquiryBag.reduce((acc, item) => acc + item.quantity, 0);
+      badge.textContent = totalCount;
+
+      if (enquiryBag.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+            <div class="w-16 h-16 rounded-2xl bg-silver-100 border border-silver-200 flex items-center justify-center text-navy-900 mb-4">
+              <svg class="w-8 h-8 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            </div>
+            <p class="font-display font-bold text-navy-950 text-base">Your Enquiry Bag is Empty</p>
+            <p class="text-xs text-charcoal-800/75 mt-1 max-w-xs">
+              Select any product or service card from our showcase to build a structured enquiry list for Sibusisiwe Industries.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = enquiryBag.map((item) => {
+        const photo = APPROVED_IMAGES[item.imageIndex];
+        return `
+          <div class="p-4 rounded-2xl bg-silver-100 border border-silver-200 flex items-center gap-4">
+            <img src="${photo.url}" onerror="this.src='${photo.fallback}'" alt="${item.title}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+            <div class="flex-1 min-w-0">
+              <p class="font-display font-bold text-sm text-navy-950 truncate">${item.title}</p>
+              <p class="text-xs text-gold-600 font-semibold mt-0.5">
+                ${item.price !== null ? `R ${(item.price * item.quantity).toFixed(2)}` : "Quote Upon Enquiry"}
+              </p>
+              <div class="flex items-center gap-2 mt-2">
+                <button onclick="updateBagQuantity('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white border border-silver-300 text-navy-950 font-bold text-xs hover:bg-navy-950 hover:text-white transition-colors">-</button>
+                <span class="text-xs font-bold w-6 text-center">${item.quantity}</span>
+                <button onclick="updateBagQuantity('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-white border border-silver-300 text-navy-950 font-bold text-xs hover:bg-navy-950 hover:text-white transition-colors">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // PRODUCT / SERVICE DETAIL MODAL
+    // =========================================================================
+    function openDetailModal(itemId) {
+      const item = CATALOG_ITEMS.find((p) => p.id === itemId);
+      if (!item) return;
+
+      const photo = APPROVED_IMAGES[item.imageIndex];
+      const modal = document.getElementById("detail-modal");
+      const modalImg = document.getElementById("modal-img");
+
+      modalImg.src = photo.url;
+      modalImg.onerror = () => { modalImg.src = photo.fallback; };
+      document.getElementById("modal-title").textContent = item.title;
+      document.getElementById("modal-desc").textContent = item.fullDesc;
+      document.getElementById("modal-price").textContent = item.price !== null ? `R ${item.price.toFixed(2)}` : "Price Available Upon Enquiry";
+
+      const waText = encodeURIComponent(
+        `Hello Sibusisiwe Industries. I visited your website and would like to enquire about "${item.title}". Please assist me.`
+      );
+      document.getElementById("modal-wa-link").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
+
+      const addBtn = document.getElementById("modal-add-bag-btn");
+      addBtn.onclick = () => {
+        addToEnquiryBag(item.id);
+        closeDetailModal();
+      };
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById("detail-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // =========================================================================
+    // AUTOMATIC TESTIMONIALS CAROUSEL HIGHLIGHTER
+    // =========================================================================
+    function initTestimonialsCarousel() {
+      const cards = document.querySelectorAll(".testimonial-card");
+      if (!cards.length) return;
+
+      function highlightCard(idx) {
+        activeTestimonialIndex = (idx + cards.length) % cards.length;
+        cards.forEach((card, i) => {
+          if (i === activeTestimonialIndex) {
+            card.classList.remove("border", "border-silver-200");
+            card.classList.add("border-2", "border-gold-500", "shadow-xl", "-translate-y-1");
+          } else {
+            card.classList.remove("border-2", "border-gold-500", "shadow-xl", "-translate-y-1");
+            card.classList.add("border", "border-silver-200");
+          }
+        });
+      }
+
+      document.getElementById("testi-prev").addEventListener("click", () => {
+        highlightCard(activeTestimonialIndex - 1);
+      });
+
+      document.getElementById("testi-next").addEventListener("click", () => {
+        highlightCard(activeTestimonialIndex + 1);
+      });
+
+      setInterval(() => {
+        highlightCard(activeTestimonialIndex + 1);
+      }, 5000);
+    }
+
+    // =========================================================================
+    // NAVIGATION, DRAWER, FORMS & TOAST INTERACTIONS
+    // =========================================================================
+    function initNavigationAndModals() {
+      // Mobile Navigation Toggle
+      const mobileBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const iconOpen = document.getElementById("menu-icon-open");
+      const iconClose = document.getElementById("menu-icon-close");
+
+      mobileBtn.addEventListener("click", () => {
+        const isHidden = mobileMenu.classList.contains("hidden");
+        mobileMenu.classList.toggle("hidden", !isHidden);
+        iconOpen.classList.toggle("hidden", isHidden);
+        iconClose.classList.toggle("hidden", !isHidden);
+      });
+
+      document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.add("hidden");
+          iconOpen.classList.remove("hidden");
+          iconClose.classList.add("hidden");
+        });
+      });
+
+      // Enquiry Drawer Controls
+      const drawer = document.getElementById("cart-drawer");
+      const backdrop = document.getElementById("cart-drawer-backdrop");
+
+      function openDrawer() {
+        backdrop.classList.remove("hidden");
+        setTimeout(() => backdrop.classList.remove("opacity-0"), 10);
+        drawer.classList.remove("translate-x-full");
+      }
+
+      function closeDrawer() {
+        drawer.classList.add("translate-x-full");
+        backdrop.classList.add("opacity-0");
+        setTimeout(() => backdrop.classList.add("hidden"), 300);
+      }
+
+      document.getElementById("cart-toggle-btn").addEventListener("click", openDrawer);
+      document.getElementById("cart-close-btn").addEventListener("click", closeDrawer);
+      backdrop.addEventListener("click", closeDrawer);
+
+      // Detail Modal Close
+      document.getElementById("modal-close-btn").addEventListener("click", closeDetailModal);
+      document.getElementById("detail-modal").addEventListener("click", (e) => {
+        if (e.target.id === "detail-modal") closeDetailModal();
+      });
+
+      // WhatsApp Checkout from Enquiry Bag
+      document.getElementById("whatsapp-checkout-btn").addEventListener("click", () => {
+        const custName = document.getElementById("checkout-customer-name").value.trim();
+        let message = "Hello Sibusisiwe Industries. I visited your website and would like to enquire about your products and services.";
+        
+        if (enquiryBag.length > 0) {
+          const itemLines = enquiryBag.map((item, idx) => `${idx + 1}. ${item.title} (Qty: ${item.quantity})`).join("\n");
+          message = `Hello Sibusisiwe Industries.${custName ? ` My name is ${custName}.` : ""} I visited your website and would like to enquire about the following:\n\n${itemLines}\n\nPlease assist me.`;
+        }
+
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+      });
+
+      // Contact Form Submission -> WhatsApp Dispatch
+      document.getElementById("contact-enquiry-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("cust-name").value.trim();
+        const phone = document.getElementById("cust-phone").value.trim();
+        const email = document.getElementById("cust-email").value.trim();
+        const subject = document.getElementById("cust-subject").value;
+        const msg = document.getElementById("cust-message").value.trim();
+
+        const formatted = [
+          `Hello Sibusisiwe Industries,`,
+          `Name: ${name}`,
+          `Phone: ${phone}`,
+          email ? `Email: ${email}` : null,
+          `Topic: ${subject}`,
+          `Enquiry: ${msg}`
+        ].filter(Boolean).join("\n");
+
+        showToast("Opening WhatsApp with your prepared enquiry...");
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(formatted)}`;
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+      });
+
+      // Copy Contact Details to Clipboard
+      document.getElementById("copy-enquiry-btn").addEventListener("click", () => {
+        const details = "SIBUSISIWE INDUSTRIES (PTY) LTD | Tel: +27 69 160 6123 | Address: House No. 339, Intokozo Street, Kabokweni, 1245, Mpumalanga, South Africa";
+        const tempInput = document.createElement("input");
+        tempInput.value = details;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        showToast("Company contact details copied to clipboard.");
+      });
+    }
+
+    // =========================================================================
+    // SCROLL REVEAL OBSERVER & TOAST HELPER
+    // =========================================================================
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    }
+
+    let toastTimeout = null;
+    function showToast(text) {
+      const toast = document.getElementById("toast-notification");
+      const msg = document.getElementById("toast-message");
+      msg.textContent = text;
+      toast.classList.remove("translate-y-10", "opacity-0", "pointer-events-none");
+      
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("translate-y-10", "opacity-0", "pointer-events-none");
+      }, 3600);
+    }
+  </script>
+</body>
+</html>
